@@ -1,0 +1,342 @@
+Etty_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
+	.byte 0
+
+Etty_OnFrame:
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, Etty_EventScript_WemWelcome
+	.2byte 0
+
+Etty_PlayersHouseSign::
+    msgbox Etty_PlayersHouseSign_Text, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_PlayersHouseSign_Text:
+    .string "{PLAYER}'s House$"
+
+Etty_EventScript_WemWelcome::
+	lockall
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	addobject LOCALID_ETTY_WEM
+	applywaitmovement LOCALID_ETTY_WEM, Etty_WemApproach
+	msgbox Etty_WemWelcomeText, MSGBOX_DEFAULT
+	msgbox Etty_WemHouseText, MSGBOX_DEFAULT
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Etty_WemRivalMale
+	msgbox Etty_WemRivalFemaleText, MSGBOX_DEFAULT
+	goto Etty_WemWelcomeDone
+
+Etty_WemRivalMale::
+	msgbox Etty_WemRivalMaleText, MSGBOX_DEFAULT
+
+Etty_WemWelcomeDone::
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	removeobject LOCALID_ETTY_WEM
+	releaseall
+	end
+
+Etty_WemApproach:
+	face_left
+	step_end
+
+Etty_WemWelcomeText:
+	.string "PROF. WEM: {PLAYER}!\n"
+	.string "Welcome to Etty!$"
+
+Etty_WemHouseText:
+	.string "PROF. WEM: Your house is to\n"
+	.string "the northwest of here.\p"
+	.string "Look for the sign outside!\n"
+	.string "Go in and speak to Mom.\p"
+	.string "Then visit my ROBOMON laboratory.$"
+
+Etty_WemRivalMaleText:
+	.string "I need to talk to you and Yuto\n"
+	.string "about something!$"
+
+Etty_WemRivalFemaleText:
+	.string "I need to talk to you and Yuna\n"
+	.string "about something!$"
+
+
+@ Etty expansion: these scripts are prepared for placement once the
+@ corresponding sign and NPC coordinates have been mapped.
+Etty_RandomPersonsHouseSign::
+    msgbox Etty_RandomPersonsHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_OldLadysHouseSign::
+    msgbox Etty_OldLadysHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_ProfessionalNappersHouseSign::
+    msgbox Etty_ProfessionalNappersHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_BreadEnthusiastsHouseSign::
+    msgbox Etty_BreadEnthusiastsHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_RetiredRobotsHouseSign::
+    msgbox Etty_RetiredRobotsHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_MissingSockCollectorsHouseSign::
+    msgbox Etty_MissingSockCollectorsHouseText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_WemsLabSign::
+    msgbox Etty_WemsLabText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_RoboMartSign::
+    msgbox Etty_RoboMartText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_FactorySign::
+    msgbox Etty_FactoryText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_EreesLairSign::
+    msgbox Etty_EreesLairText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_RandomPersonsHouseText:
+    .string "Random Person's House$"
+
+Etty_OldLadysHouseText:
+    .string "Old Lady's House$"
+
+Etty_ProfessionalNappersHouseText:
+    .string "Professional Napper's House$"
+
+Etty_BreadEnthusiastsHouseText:
+    .string "Bread Enthusiast's House$"
+
+Etty_RetiredRobotsHouseText:
+    .string "Retired Robot's House$"
+
+Etty_MissingSockCollectorsHouseText:
+    .string "Missing Sock Collector's House$"
+
+Etty_WemsLabText:
+    .string "PROF. WEM's\n"
+    .string "Laboratory$"
+
+Etty_RoboMartText:
+    .string "RoboMart$"
+
+Etty_FactoryText:
+    .string "The Factory$"
+
+Etty_EreesLairText:
+    .string "Definitely NOT\n"
+    .string "Eree's Lair$"
+
+@ Guard dialogue, ready to be connected to the entrance event.
+Etty_EreeGuardNoStarterText:
+    .string "DO NOT. DO NOT. DO NOT GO IN\n"
+    .string "THERE WITHOUT A ROBOMON!\p"
+    .string "It's wayyy too dangerous!$"
+
+Etty_EreeGuardOfferOilText:
+    .string "Uhh, please be careful...\p"
+    .string "Take this Normal Oil to heal\n"
+    .string "your Robomon if they get low\n"
+    .string "on health!$"
+
+Etty_EreeGuardAfterOilText:
+    .string "Please be careful, I want\n"
+    .string "you to stay safe.$"
+
+@ Eree's boss dialogue, awaiting battle trainer and NPC events.
+Etty_EreeStartBattleText:
+    .string "ARGH! YOU STARTLED ME!\p"
+    .string "NO ONE STARTLES ME!\p"
+    .string "YOU'LL PAY FOR THAT!$"
+
+Etty_EreeDefeatedText:
+    .string "NO! HOW DID I LOSE?!$"
+
+Etty_EreeDroppedItemText:
+    .string "Eree ran away. He seems to\n"
+    .string "have dropped something...$"
+
+Etty_EreeFireStoneText:
+    .string "You got a Fire Stone!$"
+
+@ Rouse: separate from Eree's Lair. A-button entrance checks the party
+@ for any ROBOMON before entering; no unconditional door warp.
+Etty_RouseSign::
+    msgbox Etty_RouseSignText, MSGBOX_SIGN
+    closemessage
+    end
+
+Etty_RouseSignText:
+    .string "The Rouse$"
+
+Etty_RouseDoor::
+    lockall
+    getpartysize
+    goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon
+    @ Keep controls locked through the warp, as with the indoor exits.
+    warp MAP_ETTY_ROUSE_1F, 8, 7
+    waitstate
+    end
+
+Etty_RouseDoor_NoRobomon:
+    msgbox Etty_RouseRequiresRobomonText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Etty_RouseRequiresRobomonText:
+    .string "You must have at least one\n"
+    .string "ROBOMON to enter The Rouse!$"
+
+@ Random encounters planned for The Rouse: SCIENTIST, LILY, RITTY.
+@ THE CONTROLLER (#96) is a unique A-button interaction beside the upstairs game console,
+@ never a random encounter; see docs/rouse_controller_encounter.md.
+@ The supplied front/back artwork must be converted into native
+@ 64x64 GBA battle graphics and species must be registered before
+@ encounter tables can reference them.
+
+
+@ Eree's Lair is a separate building east of Wem's laboratory.
+@ The door checks for any starter and awards the guard's Normal Oil once.
+Etty_EreeLabDoor::
+	lockall
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Etty_EreeLabDoor_NoRobomon
+	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeLabDoor_Enter
+	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
+	@ Award the same real Normal Oil item without Emerald's musical fanfare.
+	additem ITEM_POTION, 1
+	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLabDoor_BagFull
+	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+	playse SE_SUCCESS
+
+Etty_EreeLabDoor_Enter::
+	@ Do not release controls before entering the lab.
+	warp MAP_ETTY_EREE_LAB, 6, 11
+	waitstate
+	end
+
+Etty_EreeLabDoor_NoRobomon::
+	msgbox Etty_EreeGuardNoStarterText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Etty_EreeLabDoor_BagFull::
+	msgbox Etty_EreeLabDoor_BagFullText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The guard must actually give Normal Oil when spoken to, not merely
+@ claim the player already received it. The entrance awards the same item
+@ only if this flag remains unset, preventing duplicate gifts.
+Etty_EreeGuard::
+	lock
+	faceplayer
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Etty_EreeGuard_BeforeStarter
+	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeGuard_AfterOil
+	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
+	@ Spoken-to guard and door must share the same one-time reward flag.
+	additem ITEM_POTION, 1
+	goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull
+	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+	playse SE_SUCCESS
+	release
+	end
+
+Etty_EreeGuard_AfterOil::
+	msgbox Etty_EreeGuardAfterOilText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeGuard_BagFull::
+	msgbox Etty_EreeLabDoor_BagFullText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeGuard_BeforeStarter::
+	msgbox Etty_EreeGuardNoStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeLabDoor_BagFullText:
+	.string "Your BAG is full!\n"
+	.string "Make room for the NORMAL OIL.$"
+
+@ The dock repairman and boat share the same interactive first step.
+@ There is no registered Civillian species yet, so the choice currently
+@ follows the genuine no-eligible-Civillian path; never fake a selection,
+@ remove a ROBOMON or warp to MiningVille before the PC/party selector exists.
+Etty_Dock_BoatRepairman::
+    lock
+    faceplayer
+    call Etty_Dock_OfferChoice
+    release
+    end
+
+Etty_Dock_Boat::
+    lockall
+    call Etty_Dock_OfferChoice
+    releaseall
+    end
+
+Etty_Dock_OfferChoice:
+    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE
+    goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceLater
+    goto_if_eq VAR_RESULT, 1, Etty_Dock_OfferChoiceLater
+    msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT
+    msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT
+    return
+
+Etty_Dock_OfferChoiceLater:
+    msgbox Etty_Dock_ComeBackText, MSGBOX_DEFAULT
+    return
+
+Etty_Dock_BoatRepairmanIntro:
+    .string "Man, this is extremely\n"
+    .string "difficult!\p"
+    .string "If only I had a Civillian\n"
+    .string "ROBOMON to help me repair\p"
+    .string "this boat! Hey! You wouldn’t\n"
+    .string "happen to have a spare\p"
+    .string "Civillian ROBOMON lying\n"
+    .string "around?!$"
+
+@ No-eligible dialogue is active. The repair-accepted and travel lines below
+@ must stay hidden until a real party/PC Civillian selection is implemented.
+Etty_Dock_NoCivillianText:
+    .string "You don’t have a Civillian!$"
+
+Etty_Dock_NoSpareText:
+    .string "Don’t have any spare? No\n"
+    .string "worries! I heard they spawn\p"
+    .string "on every single road!$"
+
+Etty_Dock_RepairAcceptedText:
+    .string "What? You WILL help me?!\p"
+    .string "Oh thank you! Thank you so\n"
+    .string "much! Just for that, I’m\p"
+    .string "gonna give you a ride!\p"
+    .string "Where you off to?\n"
+    .string "MiningVille?! Uhh, okay!\p"
+    .string "Should we go now?$"
+
+Etty_Dock_ComeBackText:
+    .string "See you again soon!$"
